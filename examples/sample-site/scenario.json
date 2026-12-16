@@ -1,0 +1,95 @@
+{
+  // 示例场景：本地静态待办页面（与会议室项目无关）。以 // 开头的是注释，可以保留。
+  "name": "todo-demo",
+  "url": "index.html",
+  "locale": "zh-CN",
+  "timezone": "Asia/Shanghai",
+
+  "output": { "width": 1920, "height": 1080, "fps": 60 },
+  "transition": { "type": "fade", "duration": 0.7 },
+
+  "style": {
+    "accent": "#4f46e5"
+  },
+
+  "segments": [
+    {
+      "id": "desktop",
+      "device": "desktop",
+      "viewport": { "width": 1920, "height": 1080, "dpr": 1.3333333 },
+      "settleMs": 1200,
+      "steps": [
+        { "scene": "intro", "caption": "清单 · 一个简单的待办应用" },
+        { "do": "wait", "ms": 4400 },
+
+        { "scene": "add", "caption": "输入内容，回车即可添加",
+          "camera": { "target": "#form", "padding": 120, "zoom": 1.6 } },
+        { "do": "click", "target": "#new-todo", "post": 150 },
+        { "do": "type", "text": "准备周五的产品演示" },
+        { "do": "click", "target": "#add", "post": 2200 },
+
+        { "scene": "done", "caption": "点击勾选，标记为已完成",
+          "camera": { "target": "#list", "padding": [60, 260, 60, 80], "zoom": 1.5 } },
+        { "do": "click", "target": { "label": "完成 回复客户邮件" }, "post": 700 },
+        { "do": "click", "target": { "label": "完成 预约牙医" }, "post": 1600 },
+
+        { "scene": "filter", "caption": "按状态筛选：只看未完成",
+          "camera": { "union": [".filters", "#list"], "padding": 80, "zoom": 1.45 } },
+        { "do": "click", "target": { "css": ".filters button", "hasText": "未完成" }, "post": 1400 },
+        { "do": "click", "target": { "css": ".filters button", "hasText": "全部" }, "post": 600 },
+        { "do": "camera", "reset": true },
+
+        { "scene": "stats", "caption": "右侧统计实时更新",
+          "camera": { "target": ".stats", "padding": 100, "zoom": 1.7 } },
+        { "do": "hover", "target": ".stats", "post": 2400 },
+        { "do": "camera", "reset": true },
+
+        { "scene": "theme", "caption": "一键切换深色模式" },
+        { "do": "click", "target": "#theme", "post": 1300 },
+        { "do": "click", "target": "#theme", "post": 400 },
+        { "do": "moveTo", "x": 1100, "y": 700, "dur": 800 },
+        { "do": "wait", "ms": 2600, "caption": null }
+      ]
+    },
+    {
+      "id": "mobile",
+      "device": "mobile",
+      "viewport": { "width": 430, "height": 932, "dpr": 2 },
+      "settleMs": 1200,
+      "steps": [
+        { "scene": "mobile", "caption": "手机端 · 同一套界面" },
+        { "do": "wait", "ms": 900 },
+        { "do": "swipe", "target": "#list", "dy": -160, "times": 2 },
+        { "do": "swipe", "target": "#list", "dy": 160, "times": 1 },
+        { "scene": "mobile-add", "caption": "手机上也能快速添加",
+          "camera": { "target": "#form", "padding": 30, "zoom": 1.3 } },
+        { "do": "click", "target": "#new-todo", "post": 150 },
+        { "do": "type", "text": "买咖啡豆" },
+        { "do": "click", "target": "#add", "post": 800 },
+        { "do": "camera", "reset": true },
+        { "do": "click", "target": { "label": "完成 买咖啡豆" }, "post": 1500 },
+        { "do": "wait", "ms": 800, "caption": null }
+      ]
+    }
+  ],
+
+  "voiceover": {
+    "enabled": true,
+    "voice": "zh-CN-YunxiNeural",
+    "rate": "+3%",
+    "lines": [
+      { "id": "intro",      "scene": "intro",      "text": "这是一个简单的待办清单应用，所有任务一目了然。" },
+      { "id": "add",        "scene": "add",        "text": "输入内容，点击添加，新任务就会出现在列表顶部。" },
+      { "id": "done",       "scene": "done",       "text": "勾选复选框，就能把任务标记为已完成。" },
+      { "id": "filter",     "scene": "filter",     "text": "通过筛选按钮，只看未完成或者已完成的任务。" },
+      { "id": "stats",      "scene": "stats",      "text": "右侧的统计面板，会实时更新任务数量。" },
+      { "id": "theme",      "scene": "theme",      "text": "还可以一键切换深色模式。" },
+      { "id": "mobile",     "scene": "mobile",     "text": "手机上同样好用，列表可以轻松滑动。" },
+      { "id": "mobile-add", "scene": "mobile-add", "text": "在手机上添加和完成任务，一样快捷。" }
+    ]
+  },
+
+  "music": { "enabled": true },
+
+  "gif": { "enabled": true, "start": 3, "duration": 6 }
+}

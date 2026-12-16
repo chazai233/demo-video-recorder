@@ -1,0 +1,9 @@
+Default background music bundled with demo-video-recorder
+
+Music: "Advertime" by Rafael Krux - "Uplifting, positive and light track made with acoustic guitars, piano and light percussion. Perfect for commercials, advertising..."
+  Source page: https://freepd.cn/music/track/advertime (mirror of the former freepd.com library)
+  License: CC0 1.0 (public domain dedication) - commercial use allowed, no attribution required
+  File: music_advertime_cc0.mp3 (2:14, 320 kbps)
+
+Bundled file: music_advertime_cc0.mp3 (copied unchanged from the original pipeline audio_test/music_advertime_cc0.mp3)
+17a03182a57db6cd3320a65e6de17080  assets/music_advertime_cc0.mp3

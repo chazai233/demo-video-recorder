@@ -1,0 +1,22 @@
+{
+ "segments": {
+  "desktop": {
+   "offset": 0.0,
+   "duration": 25.666667
+  },
+  "mobile": {
+   "offset": 24.966667,
+   "duration": 10.5
+  }
+ },
+ "scenes": {
+  "intro": 0.0,
+  "add": 4.402,
+  "done": 9.214,
+  "filter": 13.01,
+  "stats": 16.395,
+  "theme": 19.533,
+  "mobile": 24.967,
+  "mobile-add": 29.85
+ }
+}

@@ -1,0 +1,129 @@
+{
+  // 参考：原会议室预约演示（Pakbeng HPP 会议室预约）改写成的场景配置。
+  // 前提：应用运行在 http://localhost:8080，并准备好演示数据（原流水线的 seed.py）。
+  // 账号密码从环境变量读取：DEMO_EMAIL / DEMO_PASSWORD。此文件未在本次打包中实际运行验证。
+  "name": "meeting-room-demo",
+  "url": "http://localhost:8080/ui/v3/login/",
+  "locale": "en-US",
+  "timezone": "Asia/Vientiane",
+  "setup": "python3 seed.py",
+
+  "segments": [
+    {
+      "id": "desktop",
+      "device": "desktop",
+      "viewport": { "width": 1920, "height": 1080, "dpr": 1.3333333 },
+      "settleMs": 5000,
+      "cursor": [1180, 760],
+      "steps": [
+        { "scene": "s01", "caption": "登录 · 一键切换中文",
+          "camera": { "target": "form", "padding": [120, 40, 80, 40], "zoom": 1.75 } },
+        { "do": "click", "target": { "role": "button", "name": "简体中文" }, "post": 650 },
+        { "do": "click", "target": "input[type=email]", "post": 150 },
+        { "do": "type", "text": "${DEMO_EMAIL}" },
+        { "do": "click", "target": "input[type=password]", "post": 120 },
+        { "do": "type", "text": "${DEMO_PASSWORD}", "min": 45, "jitter": 35 },
+        { "do": "click", "target": "button[type=submit]", "post": 100, "cameraAfter": "out" },
+        { "do": "waitForURL", "pattern": "/rooms" },
+        { "do": "waitFor", "target": { "css": "button", "hasText": "培训室" } },
+        { "do": "wait", "ms": 900 },
+
+        { "scene": "s02", "caption": "在平面图上选会议室，选时段，一步预订",
+          "camera": { "target": { "css": "button", "hasText": "1-03" }, "padding": [180, 420, 180, 420], "zoom": 1.45 } },
+        { "do": "click", "target": { "css": "button", "hasText": "1-03" }, "post": 700 },
+        { "do": "click", "target": { "css": "button", "hasText": "15:00" }, "post": 450 },
+        { "do": "click", "target": { "placeholder": "周例会" }, "post": 120 },
+        { "do": "type", "text": "项目周例会" },
+        { "do": "click", "target": { "css": "button", "hasText": "预约", "last": true }, "post": 1100, "cameraAfter": "out" },
+
+        { "scene": "s03", "caption": "我的预约 · 改时长" },
+        { "do": "click", "target": { "css": "a", "hasText": "我的预约" }, "post": 800,
+          "cameraAfter": { "target": { "css": "article", "hasText": "项目周例会" }, "padding": [60, 0, 80, 0], "zoom": 1.6 } },
+        { "do": "click", "target": "button[aria-label^='修改 15:00']", "post": 650 },
+        { "do": "click", "target": { "role": "button", "name": "1.5 小时" }, "post": 450 },
+        { "do": "click", "target": { "css": "button", "hasText": "保存" }, "post": 1200 },
+
+        { "scene": "s04", "caption": "取消预约" },
+        { "do": "click", "target": "button[aria-label^='取消 15:00']", "post": 400,
+          "cameraAfter": { "target": "[role=alertdialog], [role=dialog]", "padding": 20, "zoom": 1.8 } },
+        { "do": "click", "target": { "within": "[role=alertdialog], [role=dialog]", "css": "button", "hasText": "取消预约" }, "post": 1200, "cameraAfter": "out" },
+
+        { "scene": "s05", "caption": "个人设置 · 中英文即时切换" },
+        { "do": "click", "target": { "css": "button", "hasText": "tester" }, "post": 350 },
+        { "do": "click", "target": { "text": "个人设置" }, "post": 800,
+          "cameraAfter": { "rect": [0, 60, 1080, 560], "zoom": 1.7 } },
+        { "do": "click", "target": { "css": "main button", "hasText": "English" }, "post": 1500 },
+        { "do": "click", "target": { "css": "main button", "hasText": "简体中文" }, "post": 900, "cameraAfter": "out" },
+
+        { "scene": "s06", "caption": "管理后台 · 拖拽调整平面图" },
+        { "do": "click", "target": { "css": "button", "hasText": "tester" }, "post": 350 },
+        { "do": "click", "target": { "text": "管理后台" }, "post": 900 },
+        { "do": "click", "target": { "within": { "css": "tr", "hasText": "1F 公共会议区" }, "css": "a,button", "hasText": "编辑" }, "post": 1200 },
+        { "do": "drag", "target": { "css": "[class*=room-name]", "hasText": "会议室 8" }, "dx": 300, "dy": -6, "dur": 1200, "post": 500,
+          "camera": { "target": { "css": "[class*=room-name]", "hasText": "会议室 8" }, "padding": [250, 700, 250, 150], "zoom": 1.45 } },
+        { "do": "click", "target": { "css": "button", "hasText": "保存", "first": true }, "post": 900, "cameraAfter": "out" },
+
+        { "scene": "s07", "caption": "会议室与属性管理" },
+        { "do": "click", "target": { "css": "a", "hasText": "楼层" }, "post": 600 },
+        { "do": "click", "target": { "role": "link", "name": "会议室", "exact": true }, "post": 1400 },
+        { "do": "click", "target": { "role": "link", "name": "会议室属性" }, "post": 1400 },
+
+        { "scene": "s08", "caption": "回到员工端 · 列表视图" },
+        { "do": "click", "target": { "role": "link", "name": "返回员工端" }, "post": 900 },
+        { "do": "click", "target": { "css": "button", "hasText": "列表" }, "post": 400,
+          "camera": { "target": { "css": "button", "hasText": "列表" }, "padding": [120, 100, 200, 600], "zoom": 1.6 },
+          "cameraAfter": "out" },
+        { "do": "moveTo", "x": 1180, "y": 640, "dur": 900 },
+        { "do": "wait", "ms": 1800, "caption": null }
+      ]
+    },
+    {
+      "id": "mobile",
+      "device": "mobile",
+      "viewport": { "width": 430, "height": 932, "dpr": 2 },
+      "before": [
+        { "do": "click", "target": { "role": "button", "name": "简体中文" } },
+        { "do": "fill", "target": "input[type=email]", "value": "${DEMO_EMAIL}" },
+        { "do": "fill", "target": "input[type=password]", "value": "${DEMO_PASSWORD}" },
+        { "do": "click", "target": "button[type=submit]" },
+        { "do": "waitForURL", "pattern": "/rooms" },
+        { "do": "click", "target": { "css": "button", "hasText": "列表" } }
+      ],
+      "settleMs": 5000,
+      "steps": [
+        { "scene": "s09", "caption": "手机端 · 同一套界面" },
+        { "do": "wait", "ms": 900 },
+        { "do": "swipe", "dy": -70, "times": 2, "x": 240, "y": 650 },
+        { "do": "click", "target": { "css": "button", "hasText": "平面图" }, "pre": 250, "post": 900 },
+        { "scene": "s10", "caption": "点选会议室，底部面板直接预约",
+          "camera": { "target": { "text": "1-03", "exact": true }, "padding": 120, "zoom": 1.3 } },
+        { "do": "click", "target": { "text": "1-03", "exact": true }, "pre": 250, "post": 900, "cameraAfter": "out" },
+        { "do": "wait", "ms": 1200 },
+        { "do": "click", "target": { "css": "button", "hasText": "16:00" }, "pre": 250, "post": 1600 },
+        { "scene": "s11", "caption": null },
+        { "do": "wait", "ms": 1500 }
+      ]
+    }
+  ],
+
+  "voiceover": {
+    "enabled": true,
+    "voice": "zh-CN-YunxiNeural",
+    "rate": "+3%",
+    "lines": [
+      { "id": "s01", "scene": "s01", "text": "这里是 Pakbeng 会议室预约，哪间会议室空着，平面图上一眼看清。" },
+      { "id": "s02", "scene": "s02", "text": "登录后直接在平面图上点选会议室，选好时段，一步就能完成预订。" },
+      { "id": "s03", "scene": "s03", "text": "在“我的预约”里点编辑，把时长改成一个半小时，保存就行。" },
+      { "id": "s04", "scene": "s04", "text": "不需要了，一键取消。" },
+      { "id": "s05", "scene": "s05", "text": "个人设置里一键切换英文，整个界面即时翻译。" },
+      { "id": "s06", "scene": "s06", "text": "管理后台里，直接在平面图上拖动会议室，调整布局。" },
+      { "id": "s07", "scene": "s07", "text": "会议室列表和设备属性，统一管理。" },
+      { "id": "s08", "scene": "s08", "text": "回到员工端，切换列表视图，空闲一目了然。" },
+      { "id": "s09", "scene": "s09", "text": "手机上同样顺手，列表轻松滑动。" },
+      { "id": "s10", "scene": "s10", "text": "切到平面图，点选会议室，底部面板直接预订。" },
+      { "id": "s11", "scene": "s11", "offset": 0.3, "text": "哪间会议室空着，平面图上一眼看清。" }
+    ]
+  },
+  "music": { "enabled": true },
+  "gif": { "enabled": true, "start": 7.5, "duration": 7 }
+}
